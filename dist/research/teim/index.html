@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeiM DFT｜苄基自由基捕获 · ChengOpenAI</title>
+  <meta name="description" content="TeiM 项目公开进展：镍中心捕获苄基自由基的距离扫描、构型比较与下一步。资料更新于 2026-12-04。">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到项目进展</a>
+  <div class="site">
+    <header class="masthead">
+      <a class="wordmark" href="/">ChengOpenAI <span>de5.net</span></a>
+      <nav class="topnav" aria-label="站点导航">
+        <a href="/">首页</a>
+        <a href="/research/" aria-current="page">计算项目</a>
+        <a href="/private/">私人日记</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>TeiM DFT：镍中心对苄基自由基的捕获</h1>
+      <p class="dateline">资料更新于 <time datetime="2026-12-04">2026-12-04</time><span class="badge pending">阶段性计算记录</span></p>
+      <p class="intro">TeiM 项目用 DFT 研究镍中心对苄基自由基的捕获。当前沿 Ni···C 距离逐步收缩，在每个指定距离下放松其他几何自由度，比较不同接近姿势的能量和径向力。</p>
+
+      <section aria-labelledby="progress-title">
+        <div class="section-heading">
+          <h2 id="progress-title">进展</h2>
+          <p>截至 2026-12-04 · 非实时作业状态</p>
+        </div>
+        <ol class="progress">
+          <li>
+            <div class="row"><h3>固定距离优化</h3><span class="badge ok">已收敛</span></div>
+            <p>3.700、3.550 和 3.400 Å 的初始接近姿势已达到几何收敛判据。</p>
+            <p class="read">如何理解：这些是有距离约束的比较点。</p>
+          </li>
+          <li>
+            <div class="row"><h3>3.400 Å 构型比较</h3><span class="badge warn">待确认</span></div>
+            <p>偏转构型的优化按力可忽略判据退出，常规位移指标仍未达标。同距离下，两种姿势的径向力方向相反。</p>
+            <p class="read">如何理解：这是选择后续初始构型的线索，不等同于几何收敛。</p>
+          </li>
+          <li>
+            <div class="row"><h3>继续缩距</h3><span class="badge warn">试算未收敛</span></div>
+            <p>3.325 和 3.250 Å 的试算达到步数上限，几何尚未收敛。</p>
+            <p class="read">如何理解：末步只作为诊断和续算参考。</p>
+          </li>
+          <li>
+            <div class="row"><h3>捕获前入口</h3><span class="badge pending">待确认</span></div>
+            <p>解除距离约束后的无约束入口极小值尚待确认。</p>
+            <p class="read">如何理解：入口结构确定后再选择路径搜索方案。</p>
+          </li>
+          <li>
+            <div class="row"><h3>捕获后构型</h3><span class="badge ok">频率确认</span></div>
+            <p>捕获后构型的频率检查无虚频。</p>
+            <p class="read">如何理解：这是捕获后极小值的证据，捕获路径仍待验证。</p>
+          </li>
+        </ol>
+        <p class="finding"><strong>目前的判断</strong>同为 3.400 Å，两种接近姿势的径向力方向相反；捕获后极小值已有频率证据，捕获前的无约束接触构型是当前优先要确认的环节。</p>
+      </section>
+
+      <section aria-labelledby="next-title">
+        <div class="section-heading">
+          <h2 id="next-title">下一步</h2>
+        </div>
+        <div class="next-step">
+          <p>优先验证捕获前的无约束接触构型。待入口和产物端点确认后，再选择路径搜索方案。</p>
+        </div>
+        <p class="dateline" style="margin-top:14px">日后补数据时会标明具体模型、单位、参照结构和证据日期，并区分几何收敛、正常结束、频率确认、IRC 验证及步数触顶。</p>
+      </section>
+
+      <a class="backlink" href="/research/">← 返回计算项目索引</a>
+    </main>
+    <footer class="sitefoot">
+      <span><a href="/">首页</a> · <a href="/research/">计算项目</a></span>
+      <span>公开页 · 无需登录</span>
+    </footer>
+  </div>
+</body>
+</html>

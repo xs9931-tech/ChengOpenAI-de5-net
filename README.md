@@ -1,115 +1,122 @@
-# Cheng+RaccoonIngot Life Notes
+# ChengOpenAI-de5-net
 
-一个简约的人文科技风日常生活记录站。主色调是 `#8A2B27`，当前版本是无依赖静态站点，可以直接由 Cloudflare Pages 托管。
+个人站：公开计算项目进展 + 私人生活日记。主色 `#8A2B27`，浅底细边线，纯 HTML/CSS + 少量 JS，无框架。
 
-## 结构
+线上：<https://chengopenai-de5-net.pages.dev>（Cloudflare Pages，发布目录 `dist`）。
 
-- `dist/index.html`：当前完整页面，包含样式和少量筛选交互。
-- `.openai/hosting.json`：静态托管配置，输出目录为 `dist`。
+## 目录结构
 
-## 当前交互
-
-- 标签筛选：按 `日常`、`阅读`、`城市`、`灵感` 等标签过滤。
-- 搜索：点击顶部搜索按钮，可搜索标题、摘要、地点、心情和标签。
-- 详情面板：点击任意记录卡片，会打开记录详情。
-- 快捷关闭：详情面板和搜索框支持 `Esc` 关闭。
-- 自动统计：记录数、照片数、标签数和本月进度会根据 `records.json` 自动计算。
-
-## 日常更新
-
-现在记录源文件在 `content/records/*.md`，发布用数据在 `dist/data/records.json`。
-
-日常建议：让 Hermes 或你自己继续写 Markdown；发布前把 Markdown 转成 `records.json`。
-
-字段说明：
-
-```json
-{
-  "title": "晚饭后散步",
-  "date": "2026-09-19",
-  "weekday": "Saturday",
-  "tags": ["日常", "散步"],
-  "mood": "平静",
-  "location": "上海",
-  "photos": 2,
-  "summary": "路灯亮得很早，风里有一点雨后的味道。"
-}
+```
+dist/                     公开静态页（可直接静态服务器预览）
+  index.html              首页：计算项目 / 私人日记两个入口
+  research/index.html     计算项目索引
+  research/teim/index.html TeiM DFT 详情（资料日期 2026-12-04）
+  styles.css              全站样式
+  _routes.json            Pages Functions 路由（/private、/api、旧资源路径）
+functions/                Cloudflare Pages Functions（仓库根，不在 dist 内）
+  _lib.js                 HMAC 会话、Cookie、限速、私有资源键映射
+  _middleware.js          旧公开路径拦截（/data/*、/images/*、旧 HTML 别名）
+  private/[[path]].js     暗号门 + 私人资源服务（只从 PRIVATE_ASSETS 读）
+  api/journal/login.js    POST 登录（服务端核对 JOURNAL_PASSCODE）
+  api/journal/logout.js   POST 退出（清 Cookie）
+private-assets/journal/   私人页 HTML/JS 模板（不含任何真实记录数据）
+scripts/build_private_assets.py  生成 records.json + 相册（默认合成假素材）
+dev-private-assets/       本地开发用假素材（git 忽略）
+.dev.vars.example         本地 Secret 模板（复制为 .dev.vars，git 忽略）
 ```
 
-注意：
+## 路由与访问控制
 
-- `date` 使用 `YYYY-MM-DD`。
-- `tags` 用中文数组，建议恰好两枚：一级标签 + 二级标签。
-- `photos` 是这条记录包含的照片数量，页面会自动统计。
-- 更新后重新发布 Cloudflare Pages，朋友就能看到新版。
+| 路径 | 访问 | 说明 |
+| --- | --- | --- |
+| `/` `/research/` `/research/teim/` | 公开 | 纯静态，无暗号框，不读私人数据 |
+| `/private/` | 公开入口 | 「你是谁？」+ 六位暗号；已登录则 302 到日记 |
+| `/private/journal/` 及其 JSON/图片 | 需有效会话 | 资源只从私有 R2（`PRIVATE_ASSETS`）读取 |
+| `/data/records.json`、`/images/album/*`（旧地址） | 需有效会话 | 中间件拦截后映射进私有桶；无会话 401/302 |
+| `/journal`、`/journal.html`（旧 HTML 别名） | 404 | 日记已迁私人区；`/index.html` 308 → `/` |
 
-## 后续升级建议
+安全要点：
+- 密码 HTTPS POST，服务端用 Cloudflare Secret `JOURNAL_PASSCODE` 核对；称呼仅前端交互，不校验不记录。
+- 会话 = HMAC-SHA256 签名 Cookie（`JOURNAL_SESSION_SECRET`，独立随机密钥），2 小时有效期，`HttpOnly; Secure; SameSite=Strict; Path=/private`。
+- 错误尝试限速：15 分钟窗口 8 次失败 → 封 15 分钟（best-effort，per-isolate 内存；见下方说明）。
+- 私人响应一律 `Cache-Control: private, no-store`。
+- **fail-closed**：Secret 缺失、R2 绑定缺失、存储/Function 出错 → 503/401，绝不回退静态文件。
+- 资源键固定前缀 `journal/`，拒绝 `..`、反斜杠、百分号、控制字符、点文件。
 
-如果记录变多，下一阶段建议迁移为：
+限速说明：内存 Map 是单 isolate 尽力而为的限流，冷启动会清零。生产如需硬限流，站主可加 Cloudflare Rate Limiting 规则或 Durable Object；当前实现已满足「对错误尝试限速」的基本要求。
 
-```text
-content/
-  records/
-    2026-09-19-walk.md
-    2026-09-18-reading.md
-public/
-  images/
+## 本地预览
+
+公开页（无需任何配置）：
+
+```
+npx serve dist            # 或 python -m http.server -d dist 8788
 ```
 
-## Cloudflare Pages 发布和绑定域名
+完整流程（暗号门 + 私人区，需 Node）：
 
-推荐做法：
-
-1. 把整个项目上传到 GitHub。
-2. 打开 Cloudflare Dashboard。
-3. 进入 `Workers & Pages`。
-4. 选择 `Create application`。
-5. 选择 `Pages`，连接你的 GitHub 仓库。
-6. 构建设置：
-   - Framework preset: `None`
-   - Build command: 留空
-   - Build output directory: `dist`
-7. 部署完成后，Cloudflare 会给一个 `*.pages.dev` 地址。
-8. 在 Pages 项目里进入 `Custom domains`。
-9. 添加你的域名，例如 `yourdomain.com` 或 `www.yourdomain.com`。
-10. 如果域名 DNS 已经在 Cloudflare，按提示确认即可；如果域名不在 Cloudflare，需要先把 nameserver 指向 Cloudflare。
-
-更新网站时：
-
-1. 新增或修改 `content/records/*.md`。
-2. 更新 `dist/data/records.json`。
-3. 提交并推送到 GitHub。
-4. Cloudflare Pages 会自动重新部署。
-
-记录格式建议：
-
-```yaml
----
-title: 晚饭后散步
-date: 2026-09-19
-tags: [日常, 散步]
-mood: 平静
-location: 上海
-cover:
----
-
-路灯亮得很早，风里有一点雨后的味道。
+```
+copy .dev.vars.example .dev.vars      # 改成本地测试值
+python scripts/build_private_assets.py  # 生成合成假记录+占位相册到 dev-private-assets/
+npx wrangler pages dev dist --r2 PRIVATE_ASSETS=journal-local --local-protocol=https --persist-to .wrangler/local
 ```
 
-## 给 Hermes 的并行任务
-
-```text
-你负责为一个个人日常生活记录网站准备可批量导入的内容素材，不要修改网站代码。
-
-项目风格：简约、科技感和人文风并存；主色 #8A2B27；布局参考轻量后台/工作台式 UI，内容是个人生活记录。
-
-请输出以下内容：
-1. 设计一个长期可用的标签体系，分为一级标签和二级标签，控制在 30 个以内。
-2. 生成 30 条真实感生活记录样例，每条包含 title、date、tags、mood、location、summary、body。
-3. 日期范围覆盖最近 45 天，内容包括日常、阅读、饮食、散步、城市、灵感、整理、朋友、电影、工作后的生活。
-4. body 用中文，避免鸡汤，保持具体、克制、有人味，每条 80-180 字。
-5. 输出为 Markdown 文件建议清单：文件名、frontmatter、正文。
-6. 最后检查：日期格式统一为 YYYY-MM-DD；tags 必须来自你设计的标签体系；每条都要适合放到公开个人网站。
-
-不要做技术选型，不要生成前端代码，不要讨论部署，只做内容素材和字段规范。
+`wrangler pages dev` 使用空的本地 R2。将 `private-assets/journal/` 的 HTML、JS 模板和 `dev-private-assets/journal/` 的假数据写入同一个本地桶。例如：
 ```
+npx wrangler r2 object put journal-local/journal/index.html --file private-assets/journal/index.html --local --persist-to .wrangler/local
+```
+
+本地测试参数：`.dev.vars` 里 `JOURNAL_PASSCODE=000000`（假暗号，仅本地）。
+
+## 生产配置（站主操作）
+
+1. **私有 R2 桶**：建桶（如 `chengopenai-private`），**关闭公网访问**（R2 → Settings → Public access 禁用；不绑自定义域）。Pages 项目 → Settings → Functions → R2 bucket bindings：绑定名 `PRIVATE_ASSETS`。
+2. **Secrets**（Pages → Settings → Environment variables → Secrets，生产与预览环境都设）：
+   - `JOURNAL_PASSCODE`：**站主设置的新六位暗号**（旧口令曾随前端代码分发过，必须作废）。
+   - `JOURNAL_SESSION_SECRET`：独立随机长字符串（≥32 字符，如 `openssl rand -hex 32`）。
+3. **上传真实私人素材**（先备份再迁移）。从旧站迁移时可用：
+   ```
+   py scripts/migrate_legacy_journal.py private-assets-real/backup-20261207 private-assets-real/export-20261207/journal
+   ```
+   将导出目录里的 HTML、JS、JSON 和照片上传到私有桶的 `journal/` 前缀。更新日记时保留 JSON 的 `photos` 数组以及照片路径和时间。
+   **真实导出、用户照片、旧站快照不进 Git、不进公开预览、不写进汇报。**
+4. **历史核查（站主处理，勿自行删历史/强推）**：
+   - 旧公开部署的 `/data/records.json`、`/images/album/*`、旧 HTML 是否含真实私人资料；
+   - Git 历史里是否提交过真实日记/照片/口令；
+   - 历史部署 URL（Pages 的 preview deployments）是否仍可公开访问旧私人内容 → 在 Pages 控制台删除旧部署或设访问保护。
+   本仓库当前实现已保证：新部署下旧路径无会话即 401/404/302，不会吐私人内容。
+
+## 更新 TeiM 项目详情
+
+编辑 `dist/research/teim/index.html`：
+- 改 `<time datetime>` 与「资料更新于」日期；
+- 进展条目在 `<ol class="progress">` 里，每条含标题、状态徽章（`badge ok`=已收敛/频率确认，`badge warn`=试算未收敛/待确认，`badge pending`=阶段性）、正文、「如何理解」；
+- 补数据时标明具体模型、单位、参照结构、证据日期；区分几何收敛 / 正常结束 / 频率确认 / IRC 验证 / 步数触顶。
+- 同步改 `dist/index.html` 与 `dist/research/index.html` 里 TeiM 卡片的日期与一句话摘要。
+- 发布前站主审阅公开文案（候选稿在交接夹 `hermes-handoff/TEIM-PUBLIC-DRAFT.md`）。
+
+## 新增一个计算项目
+
+1. 建 `dist/research/<slug>/index.html`（复制 teim 页改内容，导航 `aria-current` 保持在「计算项目」）；
+2. `dist/research/index.html` 的 `<ul class="project-list">` 加一张 `project-card`（标题、资料日期、状态徽章、摘要）；
+3. 首页 `dist/index.html`「最近公开更新」区块加同款卡片（可选）；
+4. 无需改 functions / _routes.json（公开页纯静态）。
+
+## 维护日记
+
+- 真实记录 Markdown 源由站主保管在私有备份（本仓库 `content/records/` 如含真实内容应移出 Git，见 .gitignore 策略）；
+- 新增/修改记录后重跑 `build_private_assets.py --source ...`，把新的 records.json（及新图）上传到 R2 `journal/` 前缀；
+- 页面模板改动：编辑 `private-assets/journal/index.html` / `journal.js`，上传到桶 `journal/index.html`、`journal/journal.js`；
+- 本地永远只用合成假素材（`python scripts/build_private_assets.py` 默认模式）。
+
+## 验收清单（交付时实测）
+
+- [ ] 干净浏览器：`/`、`/research/`、`/research/teim/` 直接打开与刷新均 200，无暗号框；
+- [ ] `/private/` 显示「你是谁？」六格输入；
+- [ ] 错误密码 → 401 提示不暴露密钥；连续 8 次 → 429；
+- [ ] 正确密码 → 302/跳转日记，records.json 与相册可加载，搜索/标签/详情/相册/移动端正常；
+- [ ] 无会话直接请求 `/private/journal/records.json` → 401；`/data/records.json`、`/images/album/*` → 401；
+- [ ] 退出后 Cookie 清除，再请求私人资源 → 401；
+- [ ] 过期/伪造 Cookie → 401；
+- [ ] Secret/R2 缺失 → 503，不回退静态；
+- [ ] `dist/` 与 Git 改动不含私人资料、参考原稿、密钥。

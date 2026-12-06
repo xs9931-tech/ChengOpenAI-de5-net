@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>私人日记 · Cheng+RaccoonIngot</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到日记</a>
+  <div class="site">
+    <header class="masthead">
+      <a class="wordmark" href="/">ChengOpenAI <span>de5.net</span></a>
+      <nav class="topnav" aria-label="站点导航">
+        <a href="/">首页</a>
+        <a href="/research/">计算项目</a>
+        <a href="/private/journal/" aria-current="page">私人日记</a>
+        <button class="logout" id="logout-btn" type="button">退出</button>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1 id="journal-title">Cheng+RaccoonIngot</h1>
+      <p class="intro" id="journal-hello">散步、做饭、读书和朋友。按日期倒序，可搜索、可按标签筛。</p>
+
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="搜索标题、正文、标签…" aria-label="搜索记录">
+        <span id="count" class="badge" aria-live="polite"></span>
+      </div>
+      <div class="tagbar" id="tagbar" role="group" aria-label="标签筛选"></div>
+
+      <div class="viewtabs" role="tablist" aria-label="视图切换">
+        <button role="tab" id="tab-list" aria-selected="true" aria-controls="panel-list" type="button">列表</button>
+        <button role="tab" id="tab-album" aria-selected="false" aria-controls="panel-album" type="button">相册</button>
+      </div>
+
+      <section id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+        <ul class="record-list" id="record-list"></ul>
+        <p class="empty" id="empty" hidden>没有匹配的记录。</p>
+      </section>
+      <section id="panel-album" role="tabpanel" aria-labelledby="tab-album" hidden>
+        <div class="album" id="album"></div>
+      </section>
+    </main>
+    <footer class="sitefoot">
+      <span><a href="/">← 返回首页</a> · <a href="/private/">门口</a></span>
+      <span>会话两小时后过期</span>
+    </footer>
+  </div>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail-inner">
+      <div class="row">
+        <h2 id="detail-title"></h2>
+        <time id="detail-date"></time>
+      </div>
+      <div class="meta" id="detail-meta"></div>
+      <div class="body" id="detail-body"></div>
+      <img id="detail-img" alt="" hidden>
+      <button class="detail-close" id="detail-close" type="button">关闭</button>
+    </div>
+  </dialog>
+
+  <script src="./journal.js"></script>
+</body>
+</html>

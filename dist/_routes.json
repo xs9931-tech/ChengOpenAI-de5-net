@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "include": [
+    "/private",
+    "/private/*",
+    "/api/*",
+    "/data/*",
+    "/images/*",
+    "/journal",
+    "/journal/*",
+    "/index.html",
+    "/journal.html"
+  ],
+  "exclude": []
+}

@@ -1,0 +1,12 @@
+# ChengOpenAI-de5-net — Cloudflare Pages config
+# Public static output: dist/  (set "Build output directory" = dist in Pages)
+# Private assets binding: PRIVATE_ASSETS -> private R2 bucket (public access OFF)
+name = "chengopenai-de5-net"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+# Configure PRIVATE_ASSETS and Secrets in the Pages project before uploading
+# real journal assets or enabling login in production.
+#   JOURNAL_PASSCODE          — owner-chosen 6-digit passcode (old one is burned)
+#   JOURNAL_SESSION_SECRET    — independent random server key (>=32 chars)
+# Local dev: copy .dev.vars.example -> .dev.vars (git-ignored).

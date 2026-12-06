@@ -1,0 +1,5 @@
+# Local secrets for `wrangler pages dev` — copy to .dev.vars (git-ignored).
+# NEVER put real values in the repo. The owner sets production values as
+# Cloudflare Pages Secrets with the same names.
+JOURNAL_PASSCODE=000000
+JOURNAL_SESSION_SECRET=local-dev-only-change-me-0123456789abcdef
