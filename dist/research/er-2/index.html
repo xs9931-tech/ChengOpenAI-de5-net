@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Er-2 基态羧化 · ChengOpenAI</title>
+  <meta name="description" content="Er-2 项目公开进展：基态羧化两条路线的加成自由能比较、过渡态与圆锥交叉搜索。资料更新于 2026-12-06。">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到项目进展</a>
+  <div class="site">
+    <header class="masthead">
+      <a class="wordmark" href="/">ChengOpenAI <span>de5.net</span></a>
+      <nav class="topnav" aria-label="站点导航">
+        <a href="/">首页</a>
+        <a href="/research/" aria-current="page">计算项目</a>
+        <a href="/private/">私人日记</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>Er-2：基态羧化的计算研究</h1>
+      <p class="dateline">资料更新于 <time datetime="2026-12-06">2026-12-06</time><span class="badge pending">阶段性计算记录</span></p>
+      <p class="intro">Er-2 项目沿两条路线研究基态羧化：一条比较 CO₂ 加成物的自由能，一条搜索带目标成键虚频的过渡态；另有一条激发态圆锥交叉的支线。</p>
+
+      <section aria-labelledby="r1-title">
+        <div class="section-heading">
+          <h2 id="r1-title">路线一：加成自由能比较</h2>
+          <p>做了什么 → 得到了什么</p>
+        </div>
+        <ol class="progress">
+          <li>
+            <div class="row"><h3>基态计算与加成比较</h3><span class="badge ok">已完成汇总</span></div>
+            <p>完成 26 项基态计算，汇总 15 组加成自由能比较。</p>
+            <p class="read">两个代表例子（均为加成物自由能比较，非实验选择性、非活化势垒）：首次 CO₂ 加成中，PhOK 模型下邻位相对有利 7.01 kcal/mol；PhO⁻ 模型下对位相对有利 2.05 kcal/mol。两例来自不同模型，不能跨模型直接比较。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="r2-title">
+        <div class="section-heading">
+          <h2 id="r2-title">路线二：过渡态搜索</h2>
+          <p>待核验项如实列出</p>
+        </div>
+        <ol class="progress">
+          <li>
+            <div class="row"><h3>7 个候选过渡态</h3><span class="badge warn">待 IRC 确认</span></div>
+            <p>得到 7 个带目标成键虚频的过渡态结构：第一步 3 个，第二步 C6 羧化 4 个。</p>
+            <p class="read">待核验：每个过渡态连接的反应物与产物需双向 IRC 确认；随后以一致的参照态和温度计算活化自由能。虚频本身不构成路径证据。</p>
+          </li>
+          <li>
+            <div class="row"><h3>3-Me 第二步 C6 羧化</h3><span class="badge pending">构型连接待判断</span></div>
+            <p>比较了两种钾配位构型。</p>
+            <p class="read">待核验：两种构型各自如何连接到对应反应物和产物，尚未判断。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="meci-title">
+        <div class="section-heading">
+          <h2 id="meci-title">支线：S₀/S₁ 圆锥交叉</h2>
+          <p>2-萘酚氧负离子</p>
+        </div>
+        <ol class="progress">
+          <li>
+            <div class="row"><h3>Seed B：MECI 收敛</h3><span class="badge ok">几何收敛</span></div>
+            <p>Seed B 在 6-31+G(d,p) 水平获得收敛的 MECI 几何；对同一几何做 6-311+G(d,p) 单点，能隙 0.220 eV。</p>
+            <p class="read">如何理解：单点能隙是对该几何的评估，不是重新优化；这个交叉点不单独证明光激发后的路径或产物。</p>
+          </li>
+          <li>
+            <div class="row"><h3>Seed A：未收敛</h3><span class="badge warn">步数触顶</span></div>
+            <p>Seed A 达到 150 步上限，仍未收敛。</p>
+            <p class="read">末步几何只作续算参考，不作结论。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="next-title">
+        <div class="section-heading"><h2 id="next-title">下一步</h2></div>
+        <div class="next-step">
+          <p>对 7 个候选过渡态做双向 IRC 确认，统一参照态与温度后计算活化自由能；判断 3-Me 两种钾配位构型的端点连接；续算 Seed A 的 MECI 搜索。</p>
+        </div>
+      </section>
+
+      <a class="backlink" href="/research/">← 返回计算项目索引</a>
+    </main>
+    <footer class="sitefoot">
+      <span><a href="/">首页</a> · <a href="/research/">计算项目</a></span>
+      <span>公开页 · 无需登录</span>
+    </footer>
+  </div>
+</body>
+</html>

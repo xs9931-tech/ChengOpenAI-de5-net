@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>计算项目 · ChengOpenAI</title>
-  <meta name="description" content="公开的计算项目索引：阶段性进展、证据日期与下一步。">
+  <meta name="description" content="公开的计算项目索引：四条计算主线与实验条件筛选，阶段性进展、证据日期与下一步。">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -21,20 +21,85 @@
     <main id="main" tabindex="-1">
       <h1>计算项目</h1>
       <p class="intro">每个项目一页，写清楚做到哪一步、依据是什么日期、下一步打算做什么。状态用文字说明，颜色只是辅助。</p>
+
+      <section aria-labelledby="weekly-title">
+        <div class="section-heading">
+          <h2 id="weekly-title">2026-12-06 工作汇报</h2>
+          <p>本期各项进展直达</p>
+        </div>
+        <p>本期周报覆盖四条计算主线与一项实验条件筛选。Er-2 更新到 <time datetime="2026-12-06">12 月 6 日</time>；TeiM 新增条目来自本期周报，原有固定距离条目保留 <time datetime="2026-12-04">12 月 4 日</time> 日期；Ni(I) 与 ZhuDe 沿用 <time datetime="2026-12-05">12 月 5 日</time> 汇报快照。</p>
+        <ul class="project-list">
+          <li><a class="project-card" href="/research/er-2/"><h3>Er-2｜基态羧化</h3><div class="meta"><span>本期更新</span><span class="badge ok">26 项基态计算</span></div><p class="desc">路线一 15 组加成自由能比较；路线二 7 个候选过渡态待 IRC；S₀/S₁ 圆锥交叉 Seed B 收敛、Seed A 未收敛。</p></a></li>
+          <li><a class="project-card" href="/research/teim/"><h3>TeiM｜苄基自由基捕获</h3><div class="meta"><span>本期新增</span><span class="badge warn">入口未收敛</span></div><p class="desc">解除约束后 Ni···C 约 4.21 Å、步数触顶；捕获后端点 VI-con 无虚频。</p></a></li>
+          <li><a class="project-card" href="/research/ni-radical/"><h3>Ni(I)｜IPr 侧翼自由基接触</h3><div class="meta"><span>12-05 快照</span><span class="badge warn">扫描候选待复核</span></div><p class="desc">H···C 约 1.65 Å 短接触候选，待解约束重优化区分外围缔合与氢转移。</p></a></li>
+          <li><a class="project-card" href="/research/zhude/"><h3>ZhuDe｜钴酞菁 Na⁺ 作用</h3><div class="meta"><span>12-05 快照</span><span class="badge pending">频率未完成</span></div><p class="desc">裸分子与 Na⁺ 复合物结构优化完成；结合自由能与选择性竞争尚未得到。</p></a></li>
+          <li><a class="project-card" href="/research/condition-screening/"><h3>条件筛选｜电解时间与 PDI 用量</h3><div class="meta"><span>本期提出</span><span class="badge pending">实验尚未做</span></div><p class="desc">两个待验证系列；预测收率为插值/外推，非实测。</p></a></li>
+        </ul>
+      </section>
+
       <section aria-labelledby="projects-title">
         <div class="section-heading">
-          <h2 id="projects-title">项目列表</h2>
-          <p>共 1 项 · 以后按 /research/&lt;slug&gt;/ 追加</p>
+          <h2 id="projects-title">计算主线</h2>
+          <p>共 4 条 · 按周报概览顺序</p>
         </div>
         <ul class="project-list">
+          <li>
+            <a class="project-card" href="/research/er-2/">
+              <h3>Er-2｜基态羧化</h3>
+              <div class="meta">
+                <span>资料更新 <time datetime="2026-12-06">2026-12-06</time></span>
+                <span class="badge pending">阶段性计算记录</span>
+              </div>
+              <p class="desc">两条路线：加成自由能比较（26 项基态计算、15 组比较）与过渡态搜索（7 个带目标成键虚频的候选，待双向 IRC）；支线为 2-萘酚氧负离子的 S₀/S₁ 圆锥交叉。</p>
+            </a>
+          </li>
           <li>
             <a class="project-card" href="/research/teim/">
               <h3>TeiM DFT｜镍中心对苄基自由基的捕获</h3>
               <div class="meta">
-                <span>资料更新 <time datetime="2026-12-04">2026-12-04</time></span>
+                <span>12-06 周报 · 计算快照 <time datetime="2026-12-05">2026-12-05</time></span>
                 <span class="badge pending">阶段性计算记录</span>
               </div>
-              <p class="desc">沿 Ni···C 距离逐步收缩，在每个指定距离放松其余几何自由度，比较不同接近姿势的能量与径向力。固定距离点已收敛，继续缩距的试算未收敛，捕获前入口待确认。</p>
+              <p class="desc">沿 Ni···C 距离逐步收缩的固定距离比较；本周新增无约束入口续算（约 4.21 Å，步数触顶未收敛）与捕获后端点 VI-con 的频率确认。</p>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="/research/ni-radical/">
+              <h3>Ni(I)｜IPr 侧翼的自由基接触候选</h3>
+              <div class="meta">
+                <span>资料日期 <time datetime="2026-12-05">2026-12-05</time> 快照</span>
+                <span class="badge warn">扫描候选，待复核</span>
+              </div>
+              <p class="desc">与 TeiM 的镍中心捕获分开的一条线：外侧距离扫描发现自由基靠近 IPr 配体侧翼的短接触候选，待解约束重优化。</p>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="/research/zhude/">
+              <h3>ZhuDe｜冠醚钴酞菁的 Na⁺ 作用</h3>
+              <div class="meta">
+                <span>资料日期 <time datetime="2026-12-05">2026-12-05</time> 快照</span>
+                <span class="badge pending">频率未完成</span>
+              </div>
+              <p class="desc">Na⁺ 缔合是否改变 TCE-CoPc 局部环境并影响 CO₂ 还原与析氢竞争；两个结构优化完成，数值频率未完成。</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="exp-title">
+        <div class="section-heading">
+          <h2 id="exp-title">实验与条件筛选</h2>
+          <p>与计算主线分列</p>
+        </div>
+        <ul class="project-list">
+          <li>
+            <a class="project-card" href="/research/condition-screening/">
+              <h3>条件筛选｜电解时间与催化剂用量</h3>
+              <div class="meta">
+                <span>资料更新 <time datetime="2026-12-06">2026-12-06</time></span>
+                <span class="badge pending">实验尚未做</span>
+              </div>
+              <p class="desc">3 mA 下变化电解时间、变化 PDI 用量两个待验证系列；公开研究问题、筛选维度与验证计划，具体条件与预测表留站主审阅。</p>
             </a>
           </li>
         </ul>
